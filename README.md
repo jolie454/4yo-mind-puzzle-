@@ -24,20 +24,20 @@ python3 -m http.server 5173
 
 ```bash
 gh auth login
-gh repo create forest-adventure --public --source=. --remote=origin --push
+gh repo create 4yo-mind-puzzle- --public --source=. --remote=origin --push
 ```
 
 也可以先在 GitHub 网站新建仓库，然后运行：
 
 ```bash
-git remote add origin https://github.com/你的用户名/forest-adventure.git
+git remote add origin https://github.com/jolie454/4yo-mind-puzzle-.git
 git push -u origin main
 ```
 
 推送后进入仓库的 Actions 页面查看部署结果。成功后会得到一个类似这样的试玩地址：
 
 ```text
-https://你的用户名.github.io/forest-adventure/
+https://jolie454.github.io/4yo-mind-puzzle-/
 ```
 
 ## 目录
