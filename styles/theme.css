@@ -1,0 +1,37 @@
+:root {
+  --color-ink: #33413b;
+  --color-muted: #6b7b72;
+  --color-cloud: #fff9ef;
+  --color-paper: #fff4df;
+  --color-sky: #cfeaf0;
+  --color-leaf: #79b477;
+  --color-moss: #54795f;
+  --color-honey: #f7c86d;
+  --color-berry: #df7d8c;
+  --color-lilac: #b9addf;
+  --color-clay: #c7825d;
+  --color-water: #79bfd0;
+  --color-shadow: rgba(54, 64, 56, 0.18);
+  --color-focus: #275b8f;
+
+  --font-family: "Nunito", "Baloo 2", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", system-ui, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+
+  --shadow-soft: 0 12px 32px var(--color-shadow);
+  --shadow-button: 0 5px 0 rgba(76, 68, 48, 0.16);
+
+  --duration-fast: 160ms;
+  --duration-normal: 260ms;
+  --duration-slow: 480ms;
+  --ease-playful: cubic-bezier(0.2, 0.9, 0.2, 1);
+}

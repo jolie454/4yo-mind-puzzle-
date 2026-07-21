@@ -1,0 +1,86 @@
+(function initGameCatalog(global) {
+  const ForestAdventure = global.ForestAdventure || (global.ForestAdventure = {});
+  const { Constants } = ForestAdventure;
+
+  ForestAdventure.Data = ForestAdventure.Data || {};
+
+  ForestAdventure.Data.Games = [
+    {
+      id: Constants.gameIds.pattern,
+      title: "找规律",
+      icon: "🍄",
+      status: "available",
+      targetLevelCount: 30,
+      estimatedSeconds: 90,
+      color: "var(--color-honey)",
+      mapPosition: { x: 20, y: 36 },
+      voicePrompt: "一起看看，后面会是谁呢？",
+    },
+    {
+      id: Constants.gameIds.sorting,
+      title: "分一分",
+      icon: "🧺",
+      status: "available",
+      targetLevelCount: 30,
+      estimatedSeconds: 90,
+      color: "var(--color-leaf)",
+      mapPosition: { x: 40, y: 58 },
+      voicePrompt: "把一样的朋友放在一起。",
+    },
+    {
+      id: Constants.gameIds.spotDifference,
+      title: "找不同",
+      icon: "🔎",
+      status: "available",
+      targetLevelCount: 30,
+      estimatedSeconds: 100,
+      color: "var(--color-water)",
+      mapPosition: { x: 62, y: 33 },
+      voicePrompt: "仔细看看哪里不一样。",
+    },
+    {
+      id: Constants.gameIds.puzzle,
+      title: "拼一拼",
+      icon: "🧩",
+      status: "available",
+      targetLevelCount: 30,
+      estimatedSeconds: 110,
+      color: "var(--color-lilac)",
+      mapPosition: { x: 78, y: 56 },
+      voicePrompt: "把小图片拼回去。",
+    },
+    {
+      id: Constants.gameIds.homes,
+      title: "住哪间",
+      icon: "🏡",
+      status: "available",
+      targetLevelCount: 30,
+      estimatedSeconds: 120,
+      color: "var(--color-clay)",
+      mapPosition: { x: 26, y: 76 },
+      voicePrompt: "听听线索，找到小屋。",
+    },
+    {
+      id: Constants.gameIds.oddOne,
+      title: "谁不一样",
+      icon: "⭐",
+      status: "available",
+      targetLevelCount: 30,
+      estimatedSeconds: 90,
+      color: "var(--color-berry)",
+      mapPosition: { x: 54, y: 76 },
+      voicePrompt: "哪个朋友和大家不一样？",
+    },
+    {
+      id: Constants.gameIds.nextEvent,
+      title: "下一步",
+      icon: "🌱",
+      status: "planned",
+      targetLevelCount: 30,
+      estimatedSeconds: 110,
+      color: "var(--color-paper)",
+      mapPosition: { x: 82, y: 78 },
+      voicePrompt: "想一想，接下来会发生什么？",
+    },
+  ];
+})(window);

@@ -1,0 +1,105 @@
+.app-shell {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 249, 239, 0.52), transparent 36%),
+    linear-gradient(180deg, var(--color-sky), #d9edda 58%, #f4e4bd);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.scene__content {
+  position: relative;
+  z-index: 2;
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.forest-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.forest-layer::before,
+.forest-layer::after {
+  content: "";
+  position: absolute;
+  right: -8vw;
+  bottom: -14vh;
+  left: -8vw;
+  height: 34vh;
+  border-radius: 50% 50% 0 0;
+}
+
+.forest-layer::before {
+  bottom: -19vh;
+  background: #8fbe74;
+}
+
+.forest-layer::after {
+  bottom: -25vh;
+  background: #658f63;
+}
+
+.hill-line {
+  pointer-events: none;
+  position: absolute;
+  right: -5vw;
+  bottom: 5vh;
+  left: -5vw;
+  height: 18vh;
+  border-radius: 50% 50% 0 0;
+  background: rgba(255, 244, 223, 0.54);
+}
+
+.top-bar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: var(--space-4) 0;
+  gap: var(--space-3);
+}
+
+.top-bar__title {
+  margin: 0;
+  font-size: clamp(1.15rem, 3vw, 1.55rem);
+  line-height: 1.15;
+}
+
+.top-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (max-width: 720px) {
+  body {
+    overflow: auto;
+  }
+
+  .scene {
+    position: relative;
+    min-height: 100svh;
+  }
+
+  .scene__content,
+  .top-bar {
+    width: min(100% - 20px, 1120px);
+  }
+}

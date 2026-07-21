@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>森林小冒险</title>
+    <meta
+      name="description"
+      content="适合 4 岁小孩玩的绘本风森林冒险逻辑小游戏。"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles/theme.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+    <link rel="stylesheet" href="styles/scenes.css" />
+    <link rel="stylesheet" href="styles/games.css" />
+    <link rel="stylesheet" href="styles/animations.css" />
+  </head>
+  <body>
+    <main id="app" class="app-shell" aria-live="polite"></main>
+
+    <noscript>
+      这个小游戏需要开启 JavaScript 才能运行。
+    </noscript>
+
+    <script defer src="src/core/constants.js"></script>
+    <script defer src="src/core/dom.js"></script>
+    <script defer src="src/core/event-bus.js"></script>
+    <script defer src="src/core/storage.js"></script>
+    <script defer src="src/core/progress.js"></script>
+    <script defer src="src/core/audio-manager.js"></script>
+    <script defer src="src/core/animation-manager.js"></script>
+    <script defer src="src/core/scene-manager.js"></script>
+    <script defer src="src/core/level-loader.js"></script>
+
+    <script defer src="data/game-catalog.js"></script>
+    <script defer src="data/forest-items.js"></script>
+    <script defer src="data/pattern-levels.js"></script>
+    <script defer src="data/homes-levels.js"></script>
+    <script defer src="data/sorting-levels.js"></script>
+    <script defer src="data/odd-one-levels.js"></script>
+    <script defer src="data/puzzle-levels.js"></script>
+    <script defer src="data/spot-difference-levels.js"></script>
+
+    <script defer src="src/components/ui.js"></script>
+    <script defer src="src/components/character.js"></script>
+    <script defer src="src/components/level-trail.js"></script>
+
+    <script defer src="src/mini-games/registry.js"></script>
+    <script defer src="src/mini-games/shared/forest-item-renderer.js"></script>
+    <script defer src="src/mini-games/shared/game-utils.js"></script>
+    <script defer src="src/mini-games/pattern/pattern-game.js"></script>
+    <script defer src="src/mini-games/homes/homes-game.js"></script>
+    <script defer src="src/mini-games/sorting/sorting-game.js"></script>
+    <script defer src="src/mini-games/odd-one/odd-one-game.js"></script>
+    <script defer src="src/mini-games/puzzle/puzzle-game.js"></script>
+    <script defer src="src/mini-games/spot-difference/spot-difference-game.js"></script>
+
+    <script defer src="src/scenes/home-scene.js"></script>
+    <script defer src="src/scenes/map-scene.js"></script>
+    <script defer src="src/scenes/game-scene.js"></script>
+    <script defer src="src/main.js"></script>
+  </body>
+</html>

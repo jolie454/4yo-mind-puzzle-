@@ -1,0 +1,912 @@
+.mini-game-placeholder {
+  display: grid;
+  width: min(680px, 100%);
+  gap: var(--space-5);
+  justify-items: center;
+  padding: var(--space-5);
+  border: 3px solid rgba(255, 249, 239, 0.86);
+  border-radius: var(--radius-md);
+  background: rgba(255, 249, 239, 0.68);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.mini-game-placeholder__title {
+  margin: 0;
+  color: var(--color-moss);
+  font-size: clamp(1.6rem, 5vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.mini-game-placeholder__text {
+  max-width: 34em;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 2.5vw, 1.18rem);
+  line-height: 1.55;
+}
+
+.pattern-preview {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.pattern-preview__item {
+  display: grid;
+  width: clamp(54px, 12vw, 82px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 4px solid rgba(255, 249, 239, 0.8);
+  border-radius: var(--radius-md);
+  background: var(--color-honey);
+  box-shadow: 0 6px 0 rgba(76, 68, 48, 0.1);
+  font-size: clamp(1.8rem, 6vw, 3rem);
+}
+
+.pattern-game {
+  position: relative;
+  display: grid;
+  width: min(980px, 100%);
+  min-height: 0;
+  gap: clamp(10px, 2.3vh, 20px);
+  align-self: stretch;
+  padding: clamp(8px, 2vw, 18px) 0;
+}
+
+.pattern-game__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.pattern-level-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: 3px solid rgba(255, 249, 239, 0.78);
+  border-radius: var(--radius-md);
+  background: rgba(255, 249, 239, 0.82);
+  box-shadow: 0 5px 0 rgba(76, 68, 48, 0.08);
+}
+
+.pattern-level-pill__number {
+  color: var(--color-moss);
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.pattern-level-pill__stars {
+  color: var(--color-honey);
+  font-size: clamp(0.92rem, 2vw, 1.1rem);
+  line-height: 1;
+  text-shadow: 0 2px 0 rgba(117, 82, 44, 0.16);
+}
+
+.pattern-helper {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: var(--space-2);
+}
+
+.pattern-helper__bubble {
+  display: grid;
+  width: clamp(46px, 8vw, 58px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 3px solid rgba(255, 249, 239, 0.9);
+  border-radius: 50%;
+  background: var(--color-cloud);
+  color: var(--color-clay);
+  box-shadow: var(--shadow-button);
+}
+
+.pattern-helper__bubble .ui-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.pattern-board {
+  display: grid;
+  gap: clamp(14px, 3vh, 26px);
+  align-content: center;
+}
+
+.pattern-sequence,
+.pattern-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.5vw, 14px);
+}
+
+.pattern-sequence {
+  min-height: clamp(116px, 19vw, 156px);
+  padding: clamp(12px, 2.5vw, 22px);
+  border: 3px solid rgba(255, 249, 239, 0.78);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(90deg, rgba(255, 249, 239, 0.34) 50%, transparent 50%),
+    rgba(255, 244, 223, 0.74);
+  background-size: 28px 100%;
+  box-shadow: var(--shadow-soft);
+}
+
+.pattern-choices {
+  min-height: clamp(98px, 16vw, 138px);
+  padding: 0 clamp(4px, 2vw, 18px);
+}
+
+.pattern-item {
+  position: relative;
+  display: grid;
+  width: clamp(64px, 9vw, 94px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 4px solid rgba(255, 249, 239, 0.82);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.78), transparent 22%),
+    var(--color-cloud);
+  box-shadow:
+    0 7px 0 rgba(76, 68, 48, 0.1),
+    0 14px 24px rgba(54, 64, 56, 0.12);
+  color: var(--color-ink);
+}
+
+.pattern-item__art {
+  width: 82%;
+  height: 82%;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 50% 60%;
+}
+
+.pattern-item--sequence {
+  animation: tile-arrive 440ms var(--ease-playful) both;
+}
+
+.pattern-item--sequence:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.pattern-item--sequence:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.pattern-item--sequence:nth-child(4) {
+  animation-delay: 120ms;
+}
+
+.pattern-item--sequence:nth-child(5) {
+  animation-delay: 160ms;
+}
+
+.pattern-item--sequence:nth-child(6) {
+  animation-delay: 200ms;
+}
+
+.pattern-item--sequence:nth-child(7) {
+  animation-delay: 240ms;
+}
+
+.pattern-item--sequence:nth-child(8) {
+  animation-delay: 280ms;
+}
+
+.pattern-item--sequence:nth-child(9) {
+  animation-delay: 320ms;
+}
+
+.pattern-item--sequence:nth-child(10) {
+  animation-delay: 360ms;
+}
+
+.pattern-item--sequence:nth-child(11) {
+  animation-delay: 400ms;
+}
+
+.pattern-item--choice {
+  width: clamp(82px, 12vw, 118px);
+  border: 0;
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.78), transparent 24%),
+    linear-gradient(180deg, #fffaf0, #f4e2bd);
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-playful),
+    box-shadow var(--duration-fast) var(--ease-playful),
+    filter var(--duration-fast) ease;
+}
+
+.pattern-item--choice:hover {
+  filter: brightness(1.02);
+  transform: translateY(-5px);
+}
+
+.pattern-item--choice:active {
+  transform: translateY(2px) scale(0.97);
+  box-shadow:
+    0 3px 0 rgba(76, 68, 48, 0.1),
+    0 8px 16px rgba(54, 64, 56, 0.12);
+}
+
+.pattern-item--empty {
+  border-style: dashed;
+  background: rgba(255, 249, 239, 0.42);
+  animation: empty-pulse 1600ms ease-in-out infinite;
+}
+
+.pattern-item__question {
+  color: var(--color-clay);
+  font-size: clamp(2.2rem, 6vw, 3.3rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.pattern-item.is-correct,
+.pattern-item--choice.is-correct {
+  border-color: rgba(121, 180, 119, 0.7);
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.86), transparent 24%),
+    #e5f2d8;
+  animation: correct-pop 520ms var(--ease-playful) both;
+}
+
+.pattern-item--answer .pattern-item__art {
+  animation: answer-settle 720ms var(--ease-playful) both;
+}
+
+.pattern-item--choice.is-wrong {
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.78), transparent 24%),
+    #f7ded8;
+}
+
+.pattern-finish {
+  display: grid;
+  width: min(680px, 100%);
+  justify-self: center;
+  gap: var(--space-5);
+  justify-items: center;
+  padding: clamp(22px, 5vw, 42px);
+  border: 3px solid rgba(255, 249, 239, 0.84);
+  border-radius: var(--radius-md);
+  background: rgba(255, 249, 239, 0.74);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  animation: finish-arrive 620ms var(--ease-playful) both;
+}
+
+.pattern-finish__title {
+  margin: 0;
+  color: var(--color-moss);
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  line-height: 1;
+}
+
+.pattern-finish__stars {
+  color: var(--color-honey);
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1;
+  text-shadow: 0 4px 0 rgba(117, 82, 44, 0.16);
+  animation: stars-twinkle 1800ms ease-in-out infinite;
+}
+
+.pattern-finish__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.homes-game {
+  position: relative;
+  display: grid;
+  width: min(980px, 100%);
+  min-height: 0;
+  gap: clamp(10px, 2.1vh, 18px);
+  align-self: stretch;
+  padding: clamp(8px, 2vw, 18px) 0;
+}
+
+.homes-helper {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: var(--space-2);
+}
+
+.homes-helper__bubble {
+  display: grid;
+  width: clamp(46px, 8vw, 58px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 3px solid rgba(255, 249, 239, 0.9);
+  border-radius: 50%;
+  background: var(--color-cloud);
+  color: var(--color-clay);
+  box-shadow: var(--shadow-button);
+}
+
+.homes-helper__bubble .ui-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.homes-board {
+  display: grid;
+  gap: clamp(12px, 2.3vh, 22px);
+  align-content: center;
+}
+
+.homes-houses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+  gap: clamp(10px, 2vw, 16px);
+  width: min(760px, 100%);
+  justify-self: center;
+}
+
+.homes-house {
+  position: relative;
+  display: grid;
+  min-height: clamp(150px, 23vw, 190px);
+  align-content: end;
+  filter: drop-shadow(0 12px 18px rgba(54, 64, 56, 0.12));
+}
+
+.homes-house__roof {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 42%;
+  clip-path: polygon(50% 0, 100% 74%, 88% 100%, 12% 100%, 0 74%);
+  background: var(--house-roof);
+  border-radius: 6px;
+}
+
+.homes-house__body {
+  position: relative;
+  display: grid;
+  min-height: 72%;
+  align-content: space-between;
+  gap: var(--space-2);
+  padding: clamp(18px, 3vw, 24px) var(--space-2) var(--space-2);
+  border: 4px solid rgba(255, 249, 239, 0.78);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.62), transparent 20%),
+    var(--house-wall);
+  box-shadow: 0 7px 0 rgba(76, 68, 48, 0.1);
+}
+
+.homes-house--target .homes-house__body {
+  box-shadow:
+    0 0 0 4px rgba(247, 200, 109, 0.32),
+    0 8px 0 rgba(117, 82, 44, 0.12);
+}
+
+.homes-house__target-mark {
+  position: absolute;
+  top: -17px;
+  right: 10px;
+  display: grid;
+  width: 38px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 3px solid rgba(255, 249, 239, 0.92);
+  border-radius: 50%;
+  color: #8a6831;
+  background: var(--color-honey);
+  font-size: 1.45rem;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 4px 0 rgba(76, 68, 48, 0.1);
+}
+
+.homes-house__clues {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.homes-clue {
+  display: grid;
+  width: clamp(38px, 6vw, 50px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 3px solid rgba(255, 249, 239, 0.82);
+  border-radius: 50%;
+  background: rgba(255, 249, 239, 0.76);
+  box-shadow: 0 4px 0 rgba(76, 68, 48, 0.08);
+}
+
+.homes-clue__art {
+  width: 82%;
+  height: 82%;
+  overflow: visible;
+}
+
+.homes-house__resident {
+  display: grid;
+  min-height: 54px;
+  place-items: center;
+}
+
+.homes-house__door {
+  display: block;
+  width: clamp(34px, 6vw, 46px);
+  height: clamp(44px, 8vw, 58px);
+  border: 4px solid var(--house-trim);
+  border-bottom: 0;
+  border-radius: 999px 999px 4px 4px;
+  background:
+    radial-gradient(circle at 72% 56%, var(--house-trim) 0 3px, transparent 4px),
+    rgba(255, 249, 239, 0.54);
+}
+
+.homes-house.is-filled .homes-house__door {
+  display: none;
+}
+
+.homes-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(8px, 1.6vw, 16px);
+  min-height: clamp(92px, 15vw, 126px);
+}
+
+.homes-character-choice {
+  display: grid;
+  width: clamp(82px, 12vw, 116px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.72), transparent 24%),
+    linear-gradient(180deg, #fffaf0, #f3dfbd);
+  box-shadow:
+    0 7px 0 rgba(76, 68, 48, 0.1),
+    0 14px 24px rgba(54, 64, 56, 0.12);
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-playful),
+    box-shadow var(--duration-fast) var(--ease-playful),
+    filter var(--duration-fast) ease;
+}
+
+.homes-character-choice:hover {
+  filter: brightness(1.02);
+  transform: translateY(-5px);
+}
+
+.homes-character-choice:active {
+  transform: translateY(2px) scale(0.97);
+  box-shadow:
+    0 3px 0 rgba(76, 68, 48, 0.1),
+    0 8px 16px rgba(54, 64, 56, 0.12);
+}
+
+.homes-character-choice .character-token {
+  --character-size: clamp(62px, 9vw, 92px);
+  border-width: 3px;
+}
+
+.homes-character-choice.is-correct {
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.86), transparent 24%),
+    #e5f2d8;
+  animation: correct-pop 520ms var(--ease-playful) both;
+}
+
+.homes-character-choice.is-wrong {
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.78), transparent 24%),
+    #f7ded8;
+}
+
+.forest-item {
+  position: relative;
+  display: grid;
+  width: clamp(70px, 10vw, 102px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 4px solid rgba(255, 249, 239, 0.82);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  background:
+    radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.78), transparent 22%),
+    var(--color-cloud);
+  box-shadow:
+    0 7px 0 rgba(76, 68, 48, 0.1),
+    0 14px 24px rgba(54, 64, 56, 0.12);
+}
+
+.forest-item__art {
+  width: 82%;
+  height: 82%;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 50% 60%;
+}
+
+.forest-item--choice {
+  width: clamp(82px, 12vw, 112px);
+  border: 0;
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.78), transparent 24%),
+    linear-gradient(180deg, #fffaf0, #f4e2bd);
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-playful),
+    box-shadow var(--duration-fast) var(--ease-playful),
+    filter var(--duration-fast) ease;
+}
+
+.forest-item--choice:hover {
+  filter: brightness(1.02);
+  transform: translateY(-5px);
+}
+
+.forest-item--choice:active {
+  transform: translateY(2px) scale(0.97);
+  box-shadow:
+    0 3px 0 rgba(76, 68, 48, 0.1),
+    0 8px 16px rgba(54, 64, 56, 0.12);
+}
+
+.forest-item--choice.is-correct,
+.forest-item.is-correct {
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.86), transparent 24%),
+    #e5f2d8;
+  animation: correct-pop 520ms var(--ease-playful) both;
+}
+
+.forest-item--choice.is-wrong {
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.78), transparent 24%),
+    #f7ded8;
+}
+
+.forest-item--choice.is-sorted {
+  opacity: 0.72;
+  transform: translateY(3px) scale(0.96);
+}
+
+.sorting-game,
+.odd-game,
+.puzzle-game,
+.difference-game {
+  position: relative;
+  display: grid;
+  width: min(980px, 100%);
+  min-height: 0;
+  gap: clamp(10px, 2.1vh, 18px);
+  align-self: stretch;
+  padding: clamp(8px, 2vw, 18px) 0;
+}
+
+.sorting-helper,
+.odd-helper,
+.puzzle-helper,
+.difference-helper {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: var(--space-2);
+}
+
+.sorting-helper__bubble,
+.odd-helper__bubble,
+.puzzle-helper__bubble,
+.difference-helper__bubble {
+  display: grid;
+  width: clamp(46px, 8vw, 58px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 3px solid rgba(255, 249, 239, 0.9);
+  border-radius: 50%;
+  color: var(--color-clay);
+  background: var(--color-cloud);
+  box-shadow: var(--shadow-button);
+}
+
+.sorting-helper__bubble .ui-icon,
+.odd-helper__bubble .ui-icon,
+.puzzle-helper__bubble .ui-icon,
+.difference-helper__bubble .ui-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.sorting-board {
+  display: grid;
+  gap: clamp(12px, 2.5vh, 22px);
+  justify-items: center;
+}
+
+.sorting-basket {
+  position: relative;
+  display: grid;
+  width: min(360px, 92%);
+  min-height: 116px;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  border: 4px solid rgba(255, 249, 239, 0.82);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(135deg, rgba(255, 249, 239, 0.36) 25%, transparent 25% 50%, rgba(255, 249, 239, 0.36) 50% 75%, transparent 75%),
+    var(--color-moss);
+  background-size: 32px 32px;
+  color: #fffaf0;
+  box-shadow: var(--shadow-soft);
+}
+
+.sorting-basket::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  width: 48%;
+  height: 34px;
+  border: 5px solid rgba(255, 249, 239, 0.9);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+}
+
+.sorting-basket__icon {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1;
+}
+
+.sorting-basket__label {
+  font-size: clamp(1rem, 2.8vw, 1.24rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.sorting-basket__count {
+  min-width: 52px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 249, 239, 0.22);
+  font-size: 0.92rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.sorting-items,
+.puzzle-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(8px, 1.6vw, 14px);
+}
+
+.odd-board {
+  display: flex;
+  flex-wrap: wrap;
+  width: min(760px, 100%);
+  justify-self: center;
+  justify-content: center;
+  gap: clamp(8px, 1.6vw, 14px);
+  padding: clamp(10px, 2vw, 18px);
+  border: 3px solid rgba(255, 249, 239, 0.72);
+  border-radius: var(--radius-md);
+  background: rgba(255, 244, 223, 0.58);
+  box-shadow: var(--shadow-soft);
+}
+
+.puzzle-board {
+  display: grid;
+  gap: clamp(12px, 2.5vh, 22px);
+  justify-items: center;
+}
+
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--puzzle-columns), clamp(64px, 11vw, 92px));
+  gap: 6px;
+  padding: clamp(10px, 2vw, 16px);
+  border: 4px solid rgba(255, 249, 239, 0.8);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(90deg, rgba(255, 249, 239, 0.32) 50%, transparent 50%),
+    rgba(255, 244, 223, 0.74);
+  background-size: 28px 100%;
+  box-shadow: var(--shadow-soft);
+}
+
+.puzzle-cell {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 3px solid rgba(255, 249, 239, 0.84);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 249, 239, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(84, 121, 95, 0.12);
+}
+
+.puzzle-cell .forest-item__art {
+  width: 82%;
+  height: 82%;
+}
+
+.puzzle-cell--empty {
+  border-style: dashed;
+  background: rgba(255, 249, 239, 0.42);
+  animation: empty-pulse 1600ms ease-in-out infinite;
+}
+
+.difference-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 18px);
+  width: min(860px, 100%);
+  justify-self: center;
+}
+
+.difference-panel {
+  display: grid;
+  gap: var(--space-2);
+  padding: clamp(10px, 2vw, 16px);
+  border: 3px solid rgba(255, 249, 239, 0.78);
+  border-radius: var(--radius-md);
+  background: rgba(255, 249, 239, 0.62);
+  box-shadow: var(--shadow-soft);
+}
+
+.difference-panel__label {
+  justify-self: center;
+  min-height: 28px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--color-muted);
+  background: rgba(255, 249, 239, 0.72);
+  font-size: 0.9rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.difference-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--difference-columns), minmax(54px, 1fr));
+  gap: 8px;
+}
+
+.difference-cell {
+  width: 100%;
+  min-width: 0;
+}
+
+.difference-cell:not(button) {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 3px solid rgba(255, 249, 239, 0.82);
+  border-radius: var(--radius-md);
+  background: rgba(255, 249, 239, 0.66);
+}
+
+.difference-cell .forest-item__art {
+  width: 82%;
+  height: 82%;
+}
+
+@media (max-width: 720px) {
+  .pattern-game {
+    gap: var(--space-3);
+    padding-top: 0;
+  }
+
+  .pattern-level-pill {
+    min-height: 44px;
+    padding-inline: var(--space-3);
+  }
+
+  .pattern-level-pill__stars {
+    display: none;
+  }
+
+  .pattern-sequence {
+    min-height: 0;
+    padding: var(--space-3);
+  }
+
+  .pattern-item {
+    width: clamp(52px, 17vw, 72px);
+  }
+
+  .pattern-item--choice {
+    width: clamp(74px, 22vw, 96px);
+  }
+
+  .homes-game {
+    gap: var(--space-3);
+    padding-top: 0;
+  }
+
+  .homes-houses {
+    grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+  }
+
+  .homes-house {
+    min-height: 146px;
+  }
+
+  .homes-character-choice {
+    width: clamp(74px, 22vw, 96px);
+  }
+
+  .sorting-game,
+  .odd-game,
+  .puzzle-game,
+  .difference-game {
+    gap: var(--space-3);
+    padding-top: 0;
+  }
+
+  .forest-item {
+    width: clamp(58px, 17vw, 78px);
+  }
+
+  .forest-item--choice {
+    width: clamp(74px, 22vw, 96px);
+  }
+
+  .puzzle-grid {
+    grid-template-columns: repeat(var(--puzzle-columns), clamp(54px, 18vw, 76px));
+  }
+
+  .difference-board {
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 420px) {
+  .pattern-choices {
+    gap: var(--space-2);
+  }
+
+  .homes-houses {
+    gap: var(--space-2);
+  }
+
+  .homes-clue {
+    width: 34px;
+  }
+
+  .homes-house__body {
+    padding-inline: 6px;
+  }
+
+  .sorting-items,
+  .puzzle-choices,
+  .odd-board {
+    gap: var(--space-2);
+  }
+
+  .difference-panel {
+    padding: var(--space-2);
+  }
+
+  .difference-grid {
+    gap: 5px;
+  }
+}

@@ -1,0 +1,823 @@
+.scene.is-entering {
+  animation: scene-enter var(--duration-slow) var(--ease-playful) both;
+}
+
+.character-token {
+  animation: character-breathe 2400ms ease-in-out infinite;
+}
+
+.character-token:nth-child(2) {
+  animation-delay: 180ms;
+}
+
+.character-token:nth-child(3) {
+  animation-delay: 320ms;
+}
+
+.character-token:nth-child(4) {
+  animation-delay: 90ms;
+}
+
+.is-wiggling {
+  animation: element-wiggle 420ms var(--ease-playful) both;
+}
+
+.map-node.is-wiggling {
+  animation: map-node-wiggle 420ms var(--ease-playful) both;
+}
+
+.is-popping {
+  animation: pop 360ms var(--ease-playful) both;
+}
+
+.is-glowing {
+  animation: friendly-glow 760ms ease-out both;
+}
+
+.is-encouraged {
+  animation: encourage-nod 620ms var(--ease-playful) both;
+}
+
+.is-answer-flying {
+  animation: answer-fly 580ms var(--ease-playful) both;
+}
+
+.celebration-petal {
+  pointer-events: none;
+  position: absolute;
+  left: var(--petal-x, 50%);
+  top: var(--petal-y, 42%);
+  width: 14px;
+  height: 18px;
+  border-radius: 50% 50% 46% 46%;
+  background: var(--petal-color, var(--color-honey));
+  animation: petal-burst 960ms var(--ease-playful) forwards;
+  transform: translate(-50%, -50%) rotate(var(--petal-rotate, 0deg));
+  z-index: 20;
+}
+
+.celebration-star {
+  pointer-events: none;
+  position: absolute;
+  left: var(--petal-x, 50%);
+  top: var(--petal-y, 42%);
+  width: 18px;
+  aspect-ratio: 1;
+  background: var(--petal-color, var(--color-honey));
+  clip-path: polygon(
+    50% 0,
+    61% 35%,
+    98% 35%,
+    68% 56%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 56%,
+    2% 35%,
+    39% 35%
+  );
+  animation: petal-burst 980ms var(--ease-playful) forwards;
+  transform: translate(-50%, -50%) rotate(var(--petal-rotate, 0deg));
+  z-index: 20;
+}
+
+.celebration-ring {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 90px;
+  aspect-ratio: 1;
+  border: 5px solid rgba(247, 200, 109, 0.68);
+  border-radius: 50%;
+  animation: celebration-ring 780ms ease-out forwards;
+  transform: translate(-50%, -50%) scale(0.3);
+  z-index: 19;
+}
+
+.home-sun {
+  animation: sun-glow 5200ms ease-in-out infinite;
+}
+
+.home-tree {
+  animation: tree-sway 6800ms ease-in-out infinite;
+}
+
+.home-tree--two {
+  animation-delay: 900ms;
+}
+
+.home-tree--three {
+  animation-delay: 420ms;
+}
+
+.home-mushroom {
+  animation: mushroom-bob 2600ms ease-in-out infinite;
+}
+
+.home-mushroom--two {
+  animation-delay: 520ms;
+}
+
+.home-path {
+  animation: path-shine 4400ms ease-in-out infinite;
+}
+
+.home-brand {
+  animation: story-rise 620ms var(--ease-playful) both;
+}
+
+.home-character-stage .storybook-character {
+  animation: character-stage-enter 680ms var(--ease-playful) both;
+}
+
+.home-character-stage .storybook-character:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.home-character-stage .storybook-character:nth-child(3) {
+  animation-delay: 150ms;
+}
+
+.home-character-stage .storybook-character:nth-child(4) {
+  animation-delay: 220ms;
+}
+
+.home-actions {
+  animation: action-rise 740ms var(--ease-playful) 180ms both;
+}
+
+.map-path::after {
+  content: "";
+  position: absolute;
+  left: 9%;
+  top: 83%;
+  width: 18px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-honey);
+  box-shadow:
+    0 0 0 8px rgba(247, 200, 109, 0.18),
+    0 6px 14px rgba(84, 70, 40, 0.16);
+  animation: path-spark 5200ms ease-in-out infinite;
+}
+
+.map-node {
+  animation: map-node-arrive 580ms var(--ease-playful) both;
+}
+
+.map-node:nth-of-type(2) {
+  animation-delay: 80ms;
+}
+
+.map-node:nth-of-type(3) {
+  animation-delay: 160ms;
+}
+
+.map-node:nth-of-type(4) {
+  animation-delay: 240ms;
+}
+
+.map-node:nth-of-type(5) {
+  animation-delay: 320ms;
+}
+
+.map-node:nth-of-type(6) {
+  animation-delay: 400ms;
+}
+
+.map-node:nth-of-type(7) {
+  animation-delay: 480ms;
+}
+
+.map-node:not([aria-disabled="true"]) .map-node__icon {
+  animation: map-node-icon-pulse 1900ms ease-in-out infinite;
+}
+
+.pattern-helper .character-token {
+  animation: helper-peek 2400ms ease-in-out infinite;
+}
+
+.pattern-helper__bubble .ui-icon {
+  animation: helper-sparkle 1800ms ease-in-out infinite;
+}
+
+.pattern-item--choice .pattern-item__art {
+  animation: item-float 2400ms ease-in-out infinite;
+}
+
+.pattern-item--choice:nth-child(2) .pattern-item__art {
+  animation-delay: 220ms;
+}
+
+.pattern-item--choice:nth-child(3) .pattern-item__art {
+  animation-delay: 440ms;
+}
+
+.pattern-item--choice:nth-child(4) .pattern-item__art {
+  animation-delay: 660ms;
+}
+
+.homes-house {
+  animation: house-arrive 520ms var(--ease-playful) both;
+}
+
+.homes-house:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.homes-house:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.homes-house:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.homes-house--target .homes-house__target-mark {
+  animation: target-mark-bob 1500ms ease-in-out infinite;
+}
+
+.homes-clue {
+  animation: clue-pop 460ms var(--ease-playful) both;
+}
+
+.homes-clue:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.homes-clue:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.homes-character-choice .character-token {
+  animation: item-float 2400ms ease-in-out infinite;
+}
+
+.homes-character-choice:nth-child(2) .character-token {
+  animation-delay: 180ms;
+}
+
+.homes-character-choice:nth-child(3) .character-token {
+  animation-delay: 360ms;
+}
+
+.homes-character-choice:nth-child(4) .character-token {
+  animation-delay: 540ms;
+}
+
+.forest-item--choice .forest-item__art {
+  animation: item-float 2400ms ease-in-out infinite;
+}
+
+.forest-item--choice:nth-child(2) .forest-item__art {
+  animation-delay: 180ms;
+}
+
+.forest-item--choice:nth-child(3) .forest-item__art {
+  animation-delay: 360ms;
+}
+
+.forest-item--choice:nth-child(4) .forest-item__art {
+  animation-delay: 540ms;
+}
+
+.sorting-basket {
+  animation: story-rise 520ms var(--ease-playful) both;
+}
+
+.odd-board,
+.puzzle-grid,
+.difference-panel {
+  animation: story-rise 520ms var(--ease-playful) both;
+}
+
+.puzzle-cell--filled .forest-item__art {
+  animation: answer-settle 720ms var(--ease-playful) both;
+}
+
+.level-trail__button.is-current {
+  animation: current-level-bob 1600ms ease-in-out infinite;
+}
+
+@keyframes scene-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes story-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes action-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes character-stage-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.86) rotate(-3deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes character-breathe {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes sun-glow {
+  0%,
+  100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+
+  50% {
+    filter: brightness(1.05);
+    transform: scale(1.035);
+  }
+}
+
+@keyframes tree-sway {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+
+  50% {
+    rotate: 1.6deg;
+  }
+}
+
+@keyframes mushroom-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes path-shine {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.04);
+  }
+}
+
+@keyframes path-spark {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.7);
+  }
+
+  12%,
+  82% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(58vw, -18vh) scale(1);
+  }
+}
+
+@keyframes map-node-arrive {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -42%) scale(0.72);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes map-node-icon-pulse {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-4px) scale(1.05);
+  }
+}
+
+@keyframes map-node-wiggle {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(0);
+  }
+
+  25% {
+    transform: translate(-50%, -50%) rotate(-5deg);
+  }
+
+  75% {
+    transform: translate(-50%, -50%) rotate(5deg);
+  }
+}
+
+@keyframes friendly-glow {
+  0% {
+    filter: brightness(1);
+    box-shadow:
+      0 7px 0 rgba(76, 68, 48, 0.1),
+      0 14px 24px rgba(54, 64, 56, 0.12);
+  }
+
+  45% {
+    filter: brightness(1.08);
+    box-shadow:
+      0 7px 0 rgba(76, 68, 48, 0.08),
+      0 0 0 10px rgba(247, 200, 109, 0.22),
+      0 18px 28px rgba(54, 64, 56, 0.14);
+  }
+
+  100% {
+    filter: brightness(1);
+  }
+}
+
+@keyframes encourage-nod {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  38% {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+
+  72% {
+    transform: translateY(2px) rotate(2deg);
+  }
+}
+
+@keyframes answer-fly {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+
+  48% {
+    transform: translateY(-16px) scale(1.1) rotate(3deg);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes element-wiggle {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+
+  25% {
+    transform: translateX(-8px) rotate(-4deg);
+  }
+
+  75% {
+    transform: translateX(8px) rotate(4deg);
+  }
+}
+
+@keyframes helper-peek {
+  0%,
+  100% {
+    transform: translateX(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateX(5px) rotate(2deg);
+  }
+}
+
+@keyframes helper-sparkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  50% {
+    transform: scale(1.16) rotate(12deg);
+  }
+}
+
+@keyframes item-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes house-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.93);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes target-mark-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-5px) rotate(4deg);
+  }
+}
+
+@keyframes clue-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.75) rotate(-8deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes current-level-bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-3px) scale(1.04);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.12);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes celebration-ring {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.3);
+  }
+}
+
+@keyframes tile-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes empty-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  50% {
+    transform: scale(1.04);
+    filter: brightness(1.04);
+  }
+}
+
+@keyframes correct-pop {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.12) rotate(2deg);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes answer-settle {
+  0% {
+    transform: translateY(-12px) scale(0.78) rotate(-5deg);
+  }
+
+  58% {
+    transform: translateY(2px) scale(1.08) rotate(2deg);
+  }
+
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes finish-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stars-twinkle {
+  0%,
+  100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+
+  50% {
+    filter: brightness(1.12);
+    transform: scale(1.04);
+  }
+}
+
+@keyframes petal-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6) rotate(var(--petal-rotate, 0deg));
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(
+        calc(-50% + var(--petal-dx, 0px)),
+        calc(-50% + var(--petal-dy, -120px))
+      )
+      scale(1)
+      rotate(calc(var(--petal-rotate, 0deg) + 160deg));
+  }
+}
+
+@keyframes cloud-drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 18px 4px;
+  }
+}
+
+@keyframes soft-hop {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+
+  48% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes arm-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes tail-wag {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes prop-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+@keyframes character-react {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+
+  42% {
+    transform: translateY(-12px) scale(1.08);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+  scroll-behavior: auto !important;
+  transition-duration: 1ms !important;
+}
